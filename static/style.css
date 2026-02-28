@@ -1,0 +1,514 @@
+/* ==========================================================================
+   AI JOBB-ASSISTENT | HUVUDSTILMALL
+   ========================================================================== 
+   Innehåll:
+   1. Grundstilar & Layout
+   2. Formulär & Inmatningsfält
+   3. Knappar
+   4. Filuppladdning (Custom UI)
+   5. Användarnavigering & Dropdowns
+   6. Flerkolumns-menyer (Kategorier & Val)
+   7. Inloggning & Registrering (Auth)
+   8. Notifikationer (Flash-meddelanden) & Resultat
+   ========================================================================== */
+
+/* ==========================================================================
+   1. GRUNDSTILAR & LAYOUT
+   ========================================================================== */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: #DFD0B8; 
+    color: #222831; 
+    padding: 40px; 
+}
+
+.container { 
+    max-width: 800px; 
+    margin: auto; 
+    background: white; 
+    padding: 40px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+
+h1 { 
+    border-bottom: 2px solid #948979; 
+    padding-bottom: 10px; 
+    margin-bottom: 30px; 
+}
+
+label { 
+    font-weight: bold; 
+    display: block; 
+    margin-top: 20px; 
+    color: #393E46; 
+}
+
+/* ==========================================================================
+   2. FORMULÄR & INMATNINGSFÄLT
+   ========================================================================== */
+input[type="text"], 
+input[type="password"], 
+input[type="number"], 
+select, 
+textarea { 
+    width: 100%; 
+    padding: 12px 16px; 
+    margin-top: 8px; 
+    margin-bottom: 15px; 
+    border: 1px solid #ddd; 
+    border-radius: 10px; 
+    box-sizing: border-box; 
+    font-size: 16px; 
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background-color: #fdfdfd;
+}
+
+/* Fokus-effekt ("glow") när användaren klickar i en input-box */
+input:focus, 
+select:focus, 
+textarea:focus { 
+    outline: none; 
+    border-color: #393E46; 
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(57, 62, 70, 0.1); 
+}
+
+/* ==========================================================================
+   3. KNAPPAR
+   ========================================================================== */
+.submit-btn { 
+    margin-top: 30px; 
+    background-color: #948979; 
+    color: white; 
+    padding: 18px 20px; 
+    border: none; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    font-weight: bold; 
+    width: 100%; 
+    transition: background 0.2s;
+}
+
+.submit-btn:hover { 
+    background-color: #393E46; 
+}
+
+.clear-btn { 
+    color: #d9534f; 
+    cursor: pointer; 
+    font-size: 14px; 
+    font-weight: normal; 
+}
+
+.clear-btn:hover { 
+    text-decoration: underline; 
+}
+
+/* ==========================================================================
+   4. FILUPPLADDNING (CUSTOM UI)
+   Döljer standardknappen för filuppladdning och ersätter med ett renare UI
+   ========================================================================== */
+.file-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+/* Göm standard-inputen (Tvingas med !important för att säkerställa override) */
+.hidden-file-input,
+.custom-file-upload input[type="file"] {
+    display: none !important;
+}
+
+/* Huvudstil för den anpassade uppladdningsknappen */
+.custom-file-btn {
+    background-color: white;
+    border: 2px solid #393E46;
+    color: #393E46;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+    margin: 0;
+}
+
+.custom-file-btn:hover {
+    background-color: #393E46;
+    color: white;
+}
+
+/* Sekundär stil för filuppladdning (används på inställningssidan) */
+.custom-file-upload label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background-color: #f9f9f9; 
+    border: 1px solid #ccc;
+    border-radius: 8px; 
+    color: #393E46; 
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.custom-file-upload label:hover {
+    background-color: #eee;
+    border-color: #bbb;
+}
+
+.custom-file-upload .emoji {
+    font-size: 18px;
+}
+
+/* Dynamisk textindikator för vald fil */
+#file-name-display,
+.custom-file-upload .file-chosen-text {
+    font-size: 15px;
+    color: #948979; 
+    font-style: italic;
+    margin-left: 10px;
+}
+
+/* ==========================================================================
+   5. ANVÄNDARNAVIGERING & DROPDOWNS (HEADER)
+   ========================================================================== */
+.auth-container {
+    text-align: right;
+    padding: 15px 20px;
+}
+
+.auth-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 25px; 
+}
+
+/* Profilknappen (Dropdown trigger) */
+#user-btn {
+    border: none; 
+    background: transparent;
+    padding: 10px;
+}
+
+#user-btn:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+#user-btn.active {
+    background-color: #393E46;
+    color: white;
+    border-radius: 6px;
+}
+
+/* Användarmeny (Pop-over) */
+.user-dropdown .dropdown-menu {
+    display: none; 
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 9999 !important; /* Säkerställer att den ligger överst av allt */
+    background: white;        
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+    width: 200px; 
+    height: auto; 
+}
+
+.user-dropdown .dropdown-menu.show {
+    display: block;
+}
+
+.user-dropdown .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #222831;
+    font-weight: normal;
+    font-size: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+}
+
+.user-dropdown .dropdown-menu a:last-child {
+    border-bottom: none;
+    color: #d9534f; /* Markera "Logga ut" i rött */
+}
+
+.user-dropdown .dropdown-menu a:hover {
+    background-color: #F0EDE6;
+    color: #393E46;
+}
+
+.user-dropdown .dropdown-menu a i, 
+.user-dropdown .dropdown-menu a span.emoji {
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+/* ==========================================================================
+   6. FLERKOLUMNS-MENYER (ORT & YRKE)
+   Komplex layout inspirerad av Arbetsförmedlingens sökfunktioner
+   ========================================================================== */
+.filter-row { 
+    display: flex; 
+    gap: 15px; 
+    margin-top: 10px; 
+    position: relative; 
+    z-index: 50; 
+}
+
+.dropdown-container { 
+    position: relative; 
+    width: 50%; 
+}
+
+.dropdown-btn {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: white;
+    border: 2px solid #393E46;
+    color: #393E46;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.dropdown-btn:hover { background-color: #F8F6F1; } 
+.dropdown-btn.active { background-color: #393E46; color: white; border-radius: 6px 6px 0 0; }
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 200%; /* Dubbel bredd för att rymma master/detail layout */
+    max-width: 600px; 
+    background: white;
+    border: 2px solid #393E46;
+    border-top: none;
+    border-radius: 0 6px 6px 6px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu.show { display: block; }
+
+.dropdown-menu a:hover {
+    background-color: #f4f1ea;
+    border-radius: 5px;
+}
+
+/* Spegelvänd layout för högra menyn för att förhindra overflow */
+.dropdown-container:nth-child(2) .dropdown-menu {
+    left: auto;
+    right: 0;
+    border-radius: 6px 0 6px 6px;
+}
+
+.dropdown-columns {
+    display: flex;
+    height: 700px;
+}
+
+.dropdown-pane {
+    width: 50%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-left { 
+    border-right: 1px solid #ddd; 
+}
+
+.dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    background: #f9f9f9;
+    color: #222831;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* Lista för Huvudkategorier (Vänstra sidan) */
+.dropdown-list { list-style: none; padding: 0; margin: 0; }
+.dropdown-list li {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dropdown-list li:hover { background-color: #F0EDE6; }
+.dropdown-list li.selected { background-color: #948979; color: white; font-weight: bold; }
+.dropdown-list li::after { content: "›"; font-size: 18px; color: #aaa; }
+.dropdown-list li.selected::after { color: white; }
+
+/* Indikator för län/kategorier som har underliggande val ibockade */
+.dropdown-list li.has-selections {
+    background-color: #E6E1D8; 
+    font-weight: bold;
+    color: #222831;
+    box-shadow: inset 6px 0 0 #393E46; 
+}
+
+.dropdown-list li.has-selections.selected {
+    background-color: #948979; 
+    color: white;
+    box-shadow: inset 6px 0 0 #222831; 
+}
+
+/* Lista för Underkategorier/Kryssrutor (Högra sidan) */
+.checkbox-list { display: flex; flex-direction: column; padding: 0; }
+.checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+}
+
+.checkbox-item:hover { background-color: #F0EDE6; }
+.checkbox-item input[type="checkbox"] {
+    flex-shrink: 0;
+    margin: 0;
+    margin-top: 2px;
+    margin-right: 15px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #948979; 
+}
+
+/* ==========================================================================
+   7. INLOGGNING & REGISTRERING (AUTH)
+   ========================================================================== */
+.auth-card {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h1 {
+    border-bottom: none;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.auth-card .submit-btn {
+    background-color: #393E46;
+    margin-top: 10px;
+}
+
+.auth-card .submit-btn:hover {
+    background-color: #222831;
+}
+
+.login-link {
+    color: #393E46;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.login-link:hover {
+    color: #948979;
+}
+
+.signup-btn {
+    background-color: #393E46;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.signup-btn:hover {
+    background-color: #222831;
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ==========================================================================
+   8. NOTIFIKATIONER & RESULTAT
+   ========================================================================== */
+.flash-message {
+    margin-bottom: 20px; 
+    padding: 12px; 
+    border-radius: 8px; 
+    text-align: center; 
+    font-size: 14px; 
+    font-weight: bold;
+}
+
+.flash-success {
+    background-color: #d4edda; 
+    color: #155724; 
+    border: 1px solid #c3e6cb;
+}
+
+.flash-danger {
+    background-color: #f8d7da; 
+    color: #721c24; 
+    border: 1px solid #f5c6cb;
+}
+
+.result-box { 
+    background: #f9f9f9; 
+    padding: 25px; 
+    margin-top: 30px; 
+    border-left: 6px solid #393E46; 
+    border-radius: 6px; 
+}
+
+pre { 
+    white-space: pre-wrap; 
+    font-family: inherit; 
+    font-size: 15px; 
+    line-height: 1.6; 
+}
+
+a { 
+    color: #393E46; 
+    font-weight: bold; 
+    text-decoration: none; 
+    transition: color 0.2s; 
+}
+
+a:hover { 
+    color: #948979; 
+}

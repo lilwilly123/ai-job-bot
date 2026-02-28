@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="sv">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AI Jobb-assistent | Portfolio</title>
+        
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #948979; padding-bottom: 10px; margin-bottom: 30px;">
+                <h1 style="border: none; padding: 0; margin: 0;">🚀 Jobbigt</h1>
+            
+                <div class="auth-container">
+                    {% if current_user %}
+                        <div class="user-dropdown" style="position: relative; display: inline-block;">
+                            <button id="user-btn" class="dropdown-btn">
+                                <span>👤 Hej, <strong>{{ current_user.username }}</strong>!</span>
+                                <span class="arrow">▼</span>
+                            </button>
+                            <div id="user-menu" class="dropdown-menu">
+                                <a href="/profile">⚙️ Inställningar</a>
+                                <a href="/logout">🏃 Logga ut</a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="auth-nav">
+                            <a href="/login" class="login-link">Logga in</a>
+                            <a href="/register" class="signup-btn">Skapa konto</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="location" id="location-input" value="">
+                <input type="hidden" name="keyword" id="keyword-input" value="">
+
+                <label>Var och vad vill du söka?</label>
+                <div class="filter-row">
+                    
+                    <div class="dropdown-container">
+                        <button type="button" class="dropdown-btn" id="ort-btn">Ort: Alla <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu" id="ort-menu">
+                            <div class="dropdown-columns">
+                                <div class="dropdown-pane dropdown-left">
+                                    <div class="dropdown-header">Län <span class="clear-btn" onclick="clearAll('ort')">Rensa</span></div>
+                                    <ul class="dropdown-list" id="ort-categories">
+                                        <li onclick="loadSubcategories('ort', 'Blekinge län', this)">Blekinge län</li>
+                                        <li onclick="loadSubcategories('ort', 'Dalarnas län', this)">Dalarnas län</li>
+                                        <li onclick="loadSubcategories('ort', 'Gotlands län', this)">Gotlands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Gävleborgs län', this)">Gävleborgs län</li>
+                                        <li onclick="loadSubcategories('ort', 'Hallands län', this)">Hallands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Jämtlands län', this)">Jämtlands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Jönköpings län', this)">Jönköpings län</li>
+                                        <li onclick="loadSubcategories('ort', 'Kalmar län', this)">Kalmar län</li>
+                                        <li onclick="loadSubcategories('ort', 'Kronobergs län', this)">Kronobergs län</li>
+                                        <li onclick="loadSubcategories('ort', 'Norrbottens län', this)">Norrbottens län</li>
+                                        <li onclick="loadSubcategories('ort', 'Skåne län', this)">Skåne län</li>
+                                        <li onclick="loadSubcategories('ort', 'Stockholms län', this)">Stockholms län</li>
+                                        <li onclick="loadSubcategories('ort', 'Södermanlands län', this)">Södermanlands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Uppsala län', this)">Uppsala län</li>
+                                        <li onclick="loadSubcategories('ort', 'Värmlands län', this)">Värmlands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Västerbottens län', this)">Västerbottens län</li>
+                                        <li onclick="loadSubcategories('ort', 'Västernorrlands län', this)">Västernorrlands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Västmanlands län', this)">Västmanlands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Västra Götalands län', this)">Västra Götalands län</li>
+                                        <li onclick="loadSubcategories('ort', 'Örebro län', this)">Örebro län</li>
+                                        <li onclick="loadSubcategories('ort', 'Östergötlands län', this)">Östergötlands län</li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown-pane">
+                                    <div class="dropdown-header">Kommuner</div>
+                                    <div class="checkbox-list" id="ort-subitems">
+                                        <div style="padding: 20px; color: #888; font-size: 14px;">Välj ett län till vänster för att se kommuner.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-container">
+                        <button type="button" class="dropdown-btn" id="yrke-btn">Yrke: Alla <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu" id="yrke-menu">
+                            <div class="dropdown-columns">
+                                <div class="dropdown-pane dropdown-left">
+                                    <div class="dropdown-header">Yrkesområden <span class="clear-btn" onclick="clearAll('yrke')">Rensa</span></div>
+                                    <ul class="dropdown-list" id="yrke-categories">
+                                        <li onclick="loadSubcategories('yrke', 'Administration, ekonomi, juridik', this)">Administration, ekonomi, juridik</li>
+                                        <li onclick="loadSubcategories('yrke', 'Bygg och anläggning', this)">Bygg och anläggning</li>
+                                        <li onclick="loadSubcategories('yrke', 'Chefer och verksamhetsledare', this)">Chefer och verksamhetsledare</li>
+                                        <li onclick="loadSubcategories('yrke', 'Data/IT', this)">Data/IT</li>
+                                        <li onclick="loadSubcategories('yrke', 'Försäljning, inköp, marknadsföring', this)">Försäljning, inköp, marknadsföring</li>
+                                        <li onclick="loadSubcategories('yrke', 'Hantverksyrken', this)">Hantverksyrken</li>
+                                        <li onclick="loadSubcategories('yrke', 'Hotell, restaurang, storhushåll', this)">Hotell, restaurang, storhushåll</li>
+                                        <li onclick="loadSubcategories('yrke', 'Hälso- och sjukvård', this)">Hälso- och sjukvård</li>
+                                        <li onclick="loadSubcategories('yrke', 'Industriell tillverkning', this)">Industriell tillverkning</li>
+                                        <li onclick="loadSubcategories('yrke', 'Installation, drift, underhåll', this)">Installation, drift, underhåll</li>
+                                        <li onclick="loadSubcategories('yrke', 'Kropps- och skönhetsvård', this)">Kropps- och skönhetsvård</li>
+                                        <li onclick="loadSubcategories('yrke', 'Kultur, media, design', this)">Kultur, media, design</li>
+                                        <li onclick="loadSubcategories('yrke', 'Militärt arbete', this)">Militärt arbete</li>
+                                        <li onclick="loadSubcategories('yrke', 'Naturbruk', this)">Naturbruk</li>
+                                        <li onclick="loadSubcategories('yrke', 'Naturvetenskapligt arbete', this)">Naturvetenskapligt arbete</li>
+                                        <li onclick="loadSubcategories('yrke', 'Pedagogiskt arbete', this)">Pedagogiskt arbete</li>
+                                        <li onclick="loadSubcategories('yrke', 'Sanering och renhållning', this)">Sanering och renhållning</li>
+                                        <li onclick="loadSubcategories('yrke', 'Socialt arbete', this)">Socialt arbete</li>
+                                        <li onclick="loadSubcategories('yrke', 'Säkerhetsarbete', this)">Säkerhetsarbete</li>
+                                        <li onclick="loadSubcategories('yrke', 'Tekniskt arbete', this)">Tekniskt arbete</li>
+                                        <li onclick="loadSubcategories('yrke', 'Transport', this)">Transport</li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown-pane">
+                                    <div class="dropdown-header">Yrken</div>
+                                    <div class="checkbox-list" id="yrke-subitems">
+                                        <div style="padding: 20px; color: #888; font-size: 14px;">Välj ett yrkesområde till vänster.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <label>Hur många jobb vill du söka samtidigt?</label>
+                <input type="number" name="limit" min="1" max="5" value="{{ request.form.get('limit', 1) }}" required>
+
+                <label>Vilken "stil/ton" ska AI:n använda för breven?</label>
+                <select name="tone">
+                    <option value="Professionell och formell">👔 Professionell & Formell</option>
+                    <option value="Säljande och självsäker">🔥 Säljande & Självsäker</option>
+                    <option value="Avslappnad, trevlig och lite nördig">☕ Avslappnad & Lite nördig</option>
+                    <option value="Extremt kort och rakt på sak">⚡ Kort & Rakt på sak</option>
+                </select>
+                
+                <label>Ladda upp ditt CV (PDF, Word, Text eller Bild):</label>
+                <div class="custom-file-upload" style="margin-bottom: 20px;">
+                    <input type="file" name="cv_file" id="cv_file" accept=".pdf, .docx, .txt, .png, .jpg, .jpeg">
+                    <label for="cv_file">
+                        <span class="emoji">📁</span>
+                        <span>Välj nytt CV...</span>
+                    </label>
+                    <span class="file-chosen-text" {% if current_user and current_user.cv_path %}style="color: #52796F; font-weight: bold; font-style: normal;"{% endif %}>
+                        {% if current_user and current_user.cv_path %}
+                            ✅ Sparat på ditt konto!
+                        {% else %}
+                            Ingen fil vald
+                        {% endif %}
+                    </span>
+                </div>
+
+                <label>Ladda upp övriga dokument (Frivilligt, t.ex. betyg, referenser):</label>
+                <div class="custom-file-upload" style="margin-bottom: 20px;">
+                    <input type="file" name="extra_files" id="extra_files" accept=".pdf, .docx, .txt, .png, .jpg, .jpeg" multiple>
+                    <label for="extra_files">
+                        <span class="emoji">📑</span>
+                        <span>Välj nya dokument...</span>
+                    </label>
+                    <span class="file-chosen-text" {% if current_user and current_user.extra_paths != '[]' %}style="color: #52796F; font-weight: bold; font-style: normal;"{% endif %}>
+                        {% if current_user and current_user.extra_paths != '[]' %}
+                            ✅ Sparade dokument finns!
+                        {% else %}
+                            Inga filer valda
+                        {% endif %}
+                    </span>
+                </div>
+
+                <label>Lite mer information för AI:n (T.ex. uppsägningstid eller specifika krav):</label>
+                <textarea name="cv_text" rows="5">{% if current_user and current_user.cv_text %}{{ current_user.cv_text }}{% else %}{{ request.form.get('cv_text', 'Exempel: Bor i Stockholm, flexibel uppsägningstid, söker i första hand heltid...') }}{% endif %}</textarea>                
+                
+                <button type="submit" class="submit-btn">Sök jobb & Skapa brev!</button>
+                
+            </form>
+
+            <div id="results-container">
+                
+                {% if search_performed and not results %}
+                    <div class="result-box" style="border-left-color: #e63946; background-color: #fff0f0;">
+                        <h3 style="color: #e63946;">Tyvärr, inga jobb hittades! 🕵️‍♂️</h3>
+                        <p>Vi kunde inte hitta några annonser som exakt matchade dina val. Prova att välja ett annat yrke, ta bort orten för att söka i hela Sverige, eller sök på "Alla yrken".</p>
+                    </div>
+                {% endif %}
+
+                {% if results %}
+                    <div style="background-color: #393E46; color: white; padding: 15px 20px; border-radius: 6px; margin-top: 40px; display: inline-block; font-weight: bold;">
+                        🔍 Din sökning matchade totalt {{ total_hits }} jobb!
+                    </div>
+                    
+                    <h2 style="margin-top: 20px;">Här är {{ results|length }} utvalda ansökningar (Teamtailor prioriterade):</h2>
+                
+                {% for item in results %}
+                        <div class="result-box">
+                            <h3>💼 {{ item.job.title }} på {{ item.job.employer }}</h3>
+                            <p><a href="{{ item.job.url }}" target="_blank">🔗 Klicka här för att läsa originalannonsen</a></p>
+                            <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+                            
+                            <pre id="brev-{{ loop.index }}">{{ item.letter }}</pre>
+
+                            <button class="btn btn-success" 
+                                    style="margin-top: 15px;"
+                                    onclick="startBot(this, '{{ item.job.url }}', 'brev-{{ loop.index }}')">
+                                🚀 Ansök Automatiskt med Bot
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+            </div>
+
+        </div> 
+        
+        <script src="{{ url_for('static', filename='data.js') }}"></script>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+        <script>
+        /**
+         * startBot
+         * Triggas när användaren klickar på "Ansök Automatiskt". 
+         * Skickar en POST-request till backend som kör Playwright-skriptet.
+         */
+        function startBot(btnElement, jobbUrl, brevId) {
+            
+            // 1. Validera att målsidan är ett Teamtailor-system
+            if (!jobbUrl.toLowerCase().includes("teamtailor")) {
+                const proceed = confirm("⚠️ Denna länk verkar peka mot ett okänt system. Boten är optimerad för Teamtailor. Vill du att boten försöker ändå?");
+                if (!proceed) {
+                    window.open(jobbUrl, '_blank');
+                    return;
+                }
+            }
+
+            // 2. Hämta den genererade texten
+            const personligtBrev = document.getElementById(brevId).innerText;
+            
+            // 3. Uppdatera UI under körning
+            const originalText = btnElement.innerText;
+            btnElement.innerText = "🤖 Boten jobbar... Kolla terminalen!";
+            btnElement.disabled = true;
+
+            // 4. Skicka payload till Flask backend (/start_bot)
+            fetch('/start_bot', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    url: jobbUrl,
+                    brev: personligtBrev
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === "success") {
+                    alert("✅ Boten är klar! Gå till den öppna webbläsaren och klicka på 'Skicka ansökan'.");
+                } else {
+                    alert("❌ Något gick fel i automatiseringen: " + data.message);
+                }
+                // Återställ knapp oavsett utfall
+                btnElement.innerText = originalText;
+                btnElement.disabled = false;
+            })
+            .catch(error => {
+                alert("Ett nätverksfel uppstod vid kommunikation med backend.");
+                btnElement.innerText = originalText;
+                btnElement.disabled = false;
+            });
+        }
+        
+    
+        </script>
+    </body>
+</html>

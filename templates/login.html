@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logga in | AI Jobb-assistent</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-card">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" style="margin-bottom: 20px; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="auth-header">
+            <h1>Logga in 👋</h1>
+            <p style="color: #666;">Välkommen tillbaka!</p>
+        </div>
+        
+        <form method="POST">
+            <label>Användarnamn</label>
+            <input type="text" name="username" required placeholder="Ditt användarnamn">
+
+            <label>Lösenord</label>
+            <input type="password" name="password" required placeholder="Ditt lösenord">
+
+            <button type="submit" class="submit-btn">Logga in</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 25px; font-size: 14px;">
+            <p>Inget konto än? <a href="{{ url_for('register') }}" style="color: #52796F; font-weight: bold;">Registrera dig här</a></p>
+            <p style="margin-top: 15px;">
+                <a href="{{ url_for('index') }}" style="color: #948979; font-size: 13px;">← Tillbaka till startsidan</a>
+            </p>
+        </div>
+        
+    </div>
+</body>
+</html>

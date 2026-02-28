@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skapa konto | AI Jobb-assistent</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-card">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" style="margin-bottom: 20px; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="auth-header">
+            <h1>Skapa konto 🚀</h1>
+            <p style="color: #666;">Börja din jobbsökresa här</p>
+        </div>
+        
+        <form method="POST">
+            <label>Välj ett användarnamn</label>
+            <input type="text" name="username" required placeholder="T.ex. test_anvandare">
+
+            <label>Välj ett lösenord</label>
+            <input type="password" name="password" required placeholder="Minst 8 tecken">
+
+            <label>Bekräfta lösenord</label>
+            <input type="password" name="confirm_password" required placeholder="Skriv igen">
+
+            <button type="submit" class="submit-btn">Skapa konto & Logga in</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 25px; font-size: 14px;">
+            <p>Har du redan ett konto? <a href="{{ url_for('login') }}" style="color: #52796F; font-weight: bold;">Logga in här</a></p>
+            
+            <p style="margin-top: 15px;">
+                <a href="{{ url_for('index') }}" style="color: #948979; font-size: 13px;">← Tillbaka till startsidan</a>
+            </p>
+        </div>
+        
+    </div> </body>
+</html>

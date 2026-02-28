@@ -1,0 +1,16 @@
+# Python-skräp
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Databaser (Spara dina lokala användare för dig själv)
+users.db
+
+# Uppladdade filer (Dina privata CV:n och dokument)
+uploads/
+test_rapport.txt
+
+# Miljövariabler
+.env

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inställningar | AI Jobb-assistent</title>
+
+   
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body style="background-color: #DFD0B8; padding: 20px;">
+
+
+
+    <div class="auth-card" style="max-width: 550px;">
+
+       
+
+        <div class="auth-header">
+
+            <a href="/" style="text-decoration: none; color: #948979; font-size: 14px; float: left;">← Tillbaka</a>
+
+            <br>
+
+            <h1 style="margin-top: 20px;">Inställningar för {{ user.username }}</h1>
+
+        </div>
+
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                <div class="flash-message flash-{{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+
+        <div style="background: #F8F6F1; padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #e0e0e0;">
+
+            <h3 style="margin-top: 0; color: #393E46;">📂 Dina sparade dokument</h3>
+
+           
+
+            <div style="margin-bottom: 20px;">
+
+                <p style="font-size: 15px; margin: 8px 0;">
+
+                    <strong>CV:</strong>
+
+                    {% if cv_filename != "Ingen fil uppladdad" %}
+
+                        <a href="/view_file/{{ cv_filename }}" target="_blank" style="color: #52796F; text-decoration: underline; font-weight: bold;">
+
+                            {{ cv_filename }}
+
+                        </a>
+
+                    {% else %}
+
+                        <span style="font-style: italic; color: #999;">{{ cv_filename }}</span>
+
+                    {% endif %}
+
+                </p>
+
+                <p style="font-size: 15px; margin: 8px 0;">
+
+                    <strong>Övrigt:</strong>
+
+                    {% if extra_filenames %}
+
+                        {% for fname in extra_filenames %}
+
+                            <a href="/view_file/{{ fname }}" target="_blank" style="color: #52796F; text-decoration: underline; font-weight: bold; margin-right: 10px;">
+
+                                {{ fname }}
+
+                            </a>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span style="font-style: italic; color: #999;">Inga filer</span>
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+
+
+            <form method="POST" enctype="multipart/form-data" style="border-top: 1px solid #ddd; padding-top: 15px;">
+
+                <input type="hidden" name="action" value="update_files">
+
+               
+
+                <label style="font-size: 13px; margin-top: 0; display: block; margin-bottom: 5px;">Byt ut CV (PDF/Bild/Word):</label>
+
+                <div class="custom-file-upload" style="margin-bottom: 10px;">
+
+                    <input type="file" name="cv_file" id="cv_file">
+
+                    <label for="cv_file">
+
+                        <span class="emoji">📁</span>
+
+                        <span>Välj fil...</span>
+
+                    </label>
+
+                    <span class="file-chosen-text">Ingen fil vald</span>
+
+                </div>
+
+               
+
+                <label style="font-size: 13px; display: block; margin-bottom: 5px;">Byt ut övriga dokument:</label>
+
+                <div class="custom-file-upload" style="margin-bottom: 15px;">
+
+                    <input type="file" name="extra_files" id="extra_files" multiple>
+
+                    <label for="extra_files">
+
+                        <span class="emoji">📑</span>
+
+                        <span>Välj dokument...</span>
+
+                    </label>
+
+                    <span class="file-chosen-text">Inga filer valda</span>
+
+                </div>
+
+               
+
+                <button type="submit" class="submit-btn" style="background: #393E46; padding: 10px 15px; font-size: 14px; width: auto; margin-top: 5px;">
+
+                    Ladda upp och ersätt
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+
+        <form method="POST" style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+
+            <input type="hidden" name="action" value="update_username">
+
+            <label>👤 Ändra användarnamn</label>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+
+                <input type="text" name="new_username" placeholder="Nytt namn" required style="margin: 0; flex-grow: 1;">
+
+                <button type="submit" class="submit-btn" style="width: auto; margin: 0; padding: 12px 20px; font-size: 15px;">Spara</button>
+
+            </div>
+
+        </form>
+
+
+
+        <form method="POST">
+
+            <input type="hidden" name="action" value="update_password">
+
+            <label>🔒 Ändra lösenord</label>
+
+            <input type="password" name="new_password" placeholder="Nytt lösenord" required>
+
+            <input type="password" name="confirm_password" placeholder="Bekräfta nytt lösenord" required>
+
+            <button type="submit" class="submit-btn" style="background-color: #52796F;">Uppdatera lösenord</button>
+
+        </form>
+
+       
+
+    </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
